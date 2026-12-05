@@ -12,6 +12,7 @@ two runs produce byte-identical output.
 """
 
 import os
+import sys
 
 # Researched 6 December 2026 (all times UTC):
 # - Binance BTC/USDT daily candles: 2 Dec close $58,934.83; 3 Dec close
@@ -61,7 +62,8 @@ def main():
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     os.chmod(path, 0o644)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
